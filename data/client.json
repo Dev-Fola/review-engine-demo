@@ -1,0 +1,15 @@
+{
+  "client": {
+    "client_id": "CL-NR",
+    "brand": "Northfield Roofing",
+    "industry": "Roofing",
+    "city": "Plano",
+    "keywords": "roof repair Plano, roof replacement Plano, storm damage roofing Plano"
+  },
+  "persona": {
+    "industry": "Roofing",
+    "tone": "Confident, blue-collar, results-driven. Mentions storm/insurance work naturally.",
+    "keyword_strategy": "INJECT: service+city, storm damage roofing city, city roof replacement. NEVER mention tech name.",
+    "forbidden_phrases": "best roofer, cheap roof, technician name, employee name"
+  }
+}

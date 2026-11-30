@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>Admin</h1>
+  <h2>Plan</h2>
+  <p class="muted">Free: {{ limits.free }} drafts/day · Pro: {{ limits.pro }} drafts/day. Demo control: in a real product the plan comes from billing.</p>
+  <form method="post" action="{{ url_for('set_plan') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="plan"><option value="free" {% if g.user.plan == 'free' %}selected{% endif %}>free</option>
+      <option value="pro" {% if g.user.plan == 'pro' %}selected{% endif %}>pro</option></select>
+    <button type="submit">Set plan</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Users</h2>
+  <table><tr><th>Username</th><th>Role</th><th>Created</th></tr>
+  {% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.created_at }}</td></tr>{% endfor %}</table>
+  <form method="post" action="{{ url_for('add_user') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row">
+      <div><label for="nu">Username</label><input id="nu" name="username" required></div>
+      <div><label for="np">Password (12+ characters)</label><input id="np" name="password" type="password" minlength="12" autocomplete="new-password" required></div>
+      <div><label for="nr">Role</label><select id="nr" name="role"><option>viewer</option><option>admin</option></select></div>
+    </div>
+    <button type="submit">Add user</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Audit log (latest 30)</h2>
+  <table><tr><th>When (UTC)</th><th>User</th><th>Event</th><th>Detail</th></tr>
+  {% for e in events %}<tr><td>{{ e.at }}</td><td>{{ e.username or '' }}</td><td>{{ e.event }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

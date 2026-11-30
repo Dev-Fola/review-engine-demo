@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Engine demo</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header>
+  <strong>Review Engine demo</strong>
+  {% if g.user %}
+  <div>
+    <a href="{{ url_for('dashboard') }}">Drafts</a>
+    {% if g.user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    <span>{{ g.user.username }} <span class="badge {{ g.user.role }}">{{ g.user.role }}</span>
+      <span class="badge {{ g.user.plan }}">{{ g.user.plan }} plan</span></span>
+    <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link" type="submit">Log out</button></form>
+  </div>
+  {% endif %}
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+  <p class="muted">Sample data for a fictional business. Built and tested, not yet in production with paying customers.</p>
+</main>
+</body></html>

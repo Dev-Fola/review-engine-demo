@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+  <h1>{{ g.user.account_name }}</h1>
+  <p class="muted">Drafts used today: {{ used }} of {{ limit }} ({{ g.user.plan }} plan, resets at midnight UTC)</p>
+  <progress max="{{ limit }}" value="{{ used }}"></progress>
+  {% if not model_on %}<p class="notice">Demo mode: no AI model is connected, so drafts show the grounded prompt instead of AI text.</p>{% endif %}
+</div>
+
+{% if g.user.role == 'admin' %}
+<div class="card">
+  <h2>Draft a response to a review</h2>
+  <form method="post" action="{{ url_for('create_draft') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="r">Customer review</label><textarea id="r" name="review" rows="3" maxlength="1000" required></textarea>
+    <div class="row">
+      <div><label for="s">Stars</label><select id="s" name="stars">{% for n in [5,4,3,2,1] %}<option>{{ n }}</option>{% endfor %}</select></div>
+      <div><label for="sv">Service</label><select id="sv" name="service">{% for s in services %}<option>{{ s }}</option>{% endfor %}</select></div>
+    </div>
+    <button type="submit" {% if used >= limit %}disabled{% endif %}>Draft response</button>
+  </form>
+</div>
+{% else %}
+<div class="card"><p class="muted">You're a viewer: you can read drafts but not create them or manage the account.</p></div>
+{% endif %}
+
+<div class="card">
+  <h2>Recent drafts</h2>
+  {% for d in drafts %}
+    <p><strong>{{ d.star_rating }} stars · {{ d.service }}</strong> <span class="muted">by {{ d.username }}, {{ d.created_at }} · {{ d.mode }}</span></p>
+    <p class="muted">Review: {{ d.review_text }}</p>
+    <p>{{ d.draft_text }}</p>
+    <p class="muted">Grounded on: {% for r in d.retrieved %}{{ r.job_id }} ({{ r.stars }}-star, {{ r.score }}){% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</p>
+    {% if loop.first and session.get('last_prompt') and g.user.role == 'admin' %}<details><summary>Prompt sent for the latest draft</summary><pre>{{ session['last_prompt'] }}</pre></details>{% endif %}
+    <hr>
+  {% else %}<p class="muted">No drafts yet.</p>{% endfor %}
+</div>
+{% endblock %}
