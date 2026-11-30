@@ -4,7 +4,9 @@ A small Flask web app around the [Review Request Engine](https://github.com/Dev-
 
 **Status:** built and tested, not yet in production with paying customers. All data is a fictional sample business.
 
-**Live demo:** _link goes here after deploying to Render_
+**Live demo:** https://review-engine-demo.onrender.com (free tier, so the first load may take a little while)
+
+**Try it:** `demo-admin` / DEMOPASSWORD1 · `demo-viewer` / DEMOPASSWORD2. Sample data only; the database resets on each restart.
 
 ## What it shows
 
