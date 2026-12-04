@@ -1,10 +1,12 @@
 # Review Engine demo: login, roles and plan limits
 
+[![CI](https://github.com/Dev-Fola/review-engine-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-Fola/review-engine-demo/actions/workflows/ci.yml)
+
 A small Flask web app around the [Review Request Engine](https://github.com/Dev-Fola/ai-automation-portfolio/blob/main/case-studies/03-review-request-engine.md)'s response drafter. Users sign in, see the drafts for their business, and, if they're an admin on a plan with drafts left today, draft new review responses grounded in the business's own past replies.
 
 **Status:** built and tested, not yet in production with paying customers. All data is a fictional sample business.
 
-**Live demo:** https://review-engine-demo.onrender.com (free tier, so the first load may take a little while)
+**Live demo:** https://review-engine-demo.onrender.com (free tier: the app sleeps when idle, so the first visit can take up to 2 minutes; refresh if you see Render's loading screen)
 
 **Try it:** `demo-admin` / DEMOPASSWORD1 · `demo-viewer` / DEMOPASSWORD2. Sample data only; the database resets on each restart.
 
